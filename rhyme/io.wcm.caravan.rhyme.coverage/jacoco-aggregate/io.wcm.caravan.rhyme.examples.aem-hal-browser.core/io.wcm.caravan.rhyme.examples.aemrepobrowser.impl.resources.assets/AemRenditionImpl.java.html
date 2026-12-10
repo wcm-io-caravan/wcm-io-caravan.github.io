@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>AemRenditionImpl.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">Rhyme - Code Coverage</a> &gt; <a href="../index.html" class="el_bundle">io.wcm.caravan.rhyme.examples.aem-hal-browser.core</a> &gt; <a href="index.source.html" class="el_package">io.wcm.caravan.rhyme.examples.aemrepobrowser.impl.resources.assets</a> &gt; <span class="el_source">AemRenditionImpl.java</span></div><h1>AemRenditionImpl.java</h1><pre class="source lang-java linenums">package io.wcm.caravan.rhyme.examples.aemrepobrowser.impl.resources.assets;
 
+import java.util.EnumSet;
 import java.util.Optional;
 
 import javax.annotation.PostConstruct;
@@ -25,9 +26,10 @@ import io.wcm.handler.media.MediaHandler;
 import io.wcm.handler.media.Rendition;
 import io.wcm.handler.media.format.MediaFormat;
 import io.wcm.handler.media.format.MediaFormatBuilder;
+import io.wcm.handler.mediasource.dam.AemRenditionType;
 
 @Model(adaptables = SlingRhyme.class, adapters = AemRendition.class)
-<span class="fc" id="L30">public class AemRenditionImpl extends AbstractLinkableResource implements AemRendition {</span>
+<span class="fc" id="L32">public class AemRenditionImpl extends AbstractLinkableResource implements AemRendition {</span>
 
   @Self
   private Asset asset;
@@ -50,94 +52,95 @@ import io.wcm.handler.media.format.MediaFormatBuilder;
 
   @PostConstruct
   void activate() {
-<span class="fc" id="L53">    this.mediaBuilder = createMediaBuilder();</span>
-<span class="fc" id="L54">    this.media = mediaBuilder.build();</span>
-<span class="fc" id="L55">    this.rendition = media.getRendition();</span>
-<span class="fc" id="L56">  }</span>
+<span class="fc" id="L55">    this.mediaBuilder = createMediaBuilder();</span>
+<span class="fc" id="L56">    this.media = mediaBuilder.build();</span>
+<span class="fc" id="L57">    this.rendition = media.getRendition();</span>
+<span class="fc" id="L58">  }</span>
 
   public void setWidthAndHeight(Integer width, Integer height) {
-<span class="fc" id="L59">    this.width = width;</span>
-<span class="fc" id="L60">    this.height = height;</span>
-<span class="fc" id="L61">  }</span>
+<span class="fc" id="L61">    this.width = width;</span>
+<span class="fc" id="L62">    this.height = height;</span>
+<span class="fc" id="L63">  }</span>
 
   private MediaBuilder createMediaBuilder() {
-<span class="fc" id="L64">    MediaFormatBuilder formatBuilder = MediaFormatBuilder.create(&quot;foo&quot;)</span>
-<span class="fc" id="L65">        .extensions(&quot;gif&quot;, &quot;jpg&quot;, &quot;png&quot;);</span>
+<span class="fc" id="L66">    MediaFormatBuilder formatBuilder = MediaFormatBuilder.create(&quot;foo&quot;)</span>
+<span class="fc" id="L67">        .extensions(&quot;gif&quot;, &quot;jpg&quot;, &quot;png&quot;);</span>
 
-<span class="fc bfc" id="L67" title="All 2 branches covered.">    if (width != null) {</span>
-<span class="fc" id="L68">      formatBuilder = formatBuilder.width(width);</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">    if (width != null) {</span>
+<span class="fc" id="L70">      formatBuilder = formatBuilder.width(width);</span>
     }
-<span class="fc bfc" id="L70" title="All 2 branches covered.">    if (height != null) {</span>
-<span class="fc" id="L71">      formatBuilder = formatBuilder.height(height);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">    if (height != null) {</span>
+<span class="fc" id="L73">      formatBuilder = formatBuilder.height(height);</span>
     }
-<span class="fc" id="L73">    MediaFormat format = formatBuilder.build();</span>
+<span class="fc" id="L75">    MediaFormat format = formatBuilder.build();</span>
 
-<span class="fc" id="L75">    return mediaHandler.get(resource.getPath())</span>
-<span class="fc" id="L76">        .args(new MediaArgs(format).autoCrop(true));</span>
+<span class="fc" id="L77">    return mediaHandler.get(resource.getPath())</span>
+<span class="fc" id="L78">        .args(new MediaArgs(format).autoCrop(true)</span>
+<span class="fc" id="L79">            .includeAssetAemRenditions(EnumSet.of(AemRenditionType.WEB_RENDITION, AemRenditionType.VIDEO_RENDITION)));</span>
   }
 
   @Override
   public Integer getWidth() {
-<span class="fc bfc" id="L81" title="All 2 branches covered.">    if (width == null) {</span>
-<span class="fc" id="L82">      throw new HalApiServerException(HttpStatus.SC_BAD_REQUEST, &quot;the width parameter is required&quot;);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">    if (width == null) {</span>
+<span class="fc" id="L85">      throw new HalApiServerException(HttpStatus.SC_BAD_REQUEST, &quot;the width parameter is required&quot;);</span>
     }
-<span class="fc" id="L84">    return width;</span>
+<span class="fc" id="L87">    return width;</span>
   }
 
   @Override
   public Integer getHeight() {
-<span class="fc bfc" id="L89" title="All 2 branches covered.">    if (height == null) {</span>
-<span class="fc" id="L90">      throw new HalApiServerException(HttpStatus.SC_BAD_REQUEST, &quot;the width parameter is required&quot;);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">    if (height == null) {</span>
+<span class="fc" id="L93">      throw new HalApiServerException(HttpStatus.SC_BAD_REQUEST, &quot;the width parameter is required&quot;);</span>
     }
-<span class="fc" id="L92">    return height;</span>
+<span class="fc" id="L95">    return height;</span>
   }
 
   @Override
   public Optional&lt;String&gt; getMimeType() {
-<span class="fc bfc" id="L97" title="All 2 branches covered.">    if (rendition == null) {</span>
-<span class="fc" id="L98">      return Optional.ofNullable(asset.getMimeType());</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">    if (rendition == null) {</span>
+<span class="fc" id="L101">      return Optional.ofNullable(asset.getMimeType());</span>
     }
-<span class="fc" id="L100">    return Optional.of(rendition.getMimeType());</span>
+<span class="fc" id="L103">    return Optional.of(rendition.getMimeType());</span>
   }
 
   @Override
   public boolean isValid() {
-<span class="fc" id="L105">    return media.isValid();</span>
+<span class="fc" id="L108">    return media.isValid();</span>
   }
 
   @Override
   public Optional&lt;String&gt; getInvalidReason() {
-<span class="fc bfc" id="L110" title="All 2 branches covered.">    if (media.isValid()) {</span>
-<span class="fc" id="L111">      return Optional.empty();</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">    if (media.isValid()) {</span>
+<span class="fc" id="L114">      return Optional.empty();</span>
     }
-<span class="fc" id="L113">    return Optional.of(media.getMediaInvalidReason().toString());</span>
+<span class="fc" id="L116">    return Optional.of(media.getMediaInvalidReason().toString());</span>
   }
 
   @Override
   public Optional&lt;Link&gt; getBinaryResource() {
 
-<span class="pc bpc" id="L119" title="1 of 4 branches missed.">    if (!media.isValid() || media.getRendition() == null) {</span>
-<span class="fc" id="L120">      return Optional.empty();</span>
+<span class="pc bpc" id="L122" title="1 of 4 branches missed.">    if (!media.isValid() || media.getRendition() == null) {</span>
+<span class="fc" id="L123">      return Optional.empty();</span>
     }
 
-<span class="fc" id="L123">    return Optional.of(new BinaryAssetResource(mediaBuilder, media.getRendition())</span>
-<span class="fc" id="L124">        .withTitle(&quot;Download the dynamic rendition &quot; + media.getRendition())</span>
-<span class="fc" id="L125">        .createLink());</span>
+<span class="fc" id="L126">    return Optional.of(new BinaryAssetResource(mediaBuilder, media.getRendition())</span>
+<span class="fc" id="L127">        .withTitle(&quot;Download the dynamic rendition &quot; + media.getRendition())</span>
+<span class="fc" id="L128">        .createLink());</span>
   }
 
   @Override
   public AemAsset getAsset() {
 
-<span class="fc" id="L131">    return resourceAdapter</span>
-<span class="fc" id="L132">        .selectCurrentResource()</span>
-<span class="fc" id="L133">        .adaptTo(AemAsset.class)</span>
-<span class="fc" id="L134">        .withLinkTitle(&quot;The asset resource for this rendition&quot;)</span>
-<span class="fc" id="L135">        .getInstance();</span>
+<span class="fc" id="L134">    return resourceAdapter</span>
+<span class="fc" id="L135">        .selectCurrentResource()</span>
+<span class="fc" id="L136">        .adaptTo(AemAsset.class)</span>
+<span class="fc" id="L137">        .withLinkTitle(&quot;The asset resource for this rendition&quot;)</span>
+<span class="fc" id="L138">        .getInstance();</span>
   }
 
   @Override
   protected String getDefaultLinkTitle() {
-<span class="fc" id="L140">    return &quot;dynamic rendition of asset at &quot; + asset.getPath() + &quot; with width=&quot; + width + &quot; and height=&quot; + height;</span>
+<span class="fc" id="L143">    return &quot;dynamic rendition of asset at &quot; + asset.getPath() + &quot; with width=&quot; + width + &quot; and height=&quot; + height;</span>
   }
 
 
