@@ -355,7 +355,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/wcm/caravan/rhyme/api/spi/HalResponseCache.html" class="type-name-link" title="interface in io.wcm.caravan.rhyme.api.spi">HalResponseCache</a> - Interface in <a href="io/wcm/caravan/rhyme/api/spi/package-summary.html">io.wcm.caravan.rhyme.api.spi</a></dt>
 <dd>
 <div class="block">An SPI interface for a cache implementation that can be given to
- <a href="io/wcm/caravan/rhyme/api/client/HalResourceLoaderBuilder.html#withCustomCache(io.wcm.caravan.rhyme.api.spi.HalResponseCache)"><code>HalResourceLoaderBuilder.withCustomCache(HalResponseCache)</code></a> if you want to store HAL+JSON responses
+ <a href="io/wcm/caravan/rhyme/api/client/HalResourceLoaderBuilder.html#withCustomCache(io.wcm.caravan.rhyme.api.spi.HalResponseCache)"><code>withCustomCache(HalResponseCache)</code></a> if you want to store HAL+JSON responses
  in a custom cache (e.g. in an external, persistent data store).</div>
 </dd>
 <dt><a href="io/wcm/caravan/rhyme/api/server/HalResponseRendererBuilder.html" class="type-name-link" title="interface in io.wcm.caravan.rhyme.api.server">HalResponseRendererBuilder</a> - Interface in <a href="io/wcm/caravan/rhyme/api/server/package-summary.html">io.wcm.caravan.rhyme.api.server</a></dt>
@@ -465,7 +465,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#onMethodInvocationFinished(java.lang.Class,java.lang.String,long)" class="member-name-link">onMethodInvocationFinished(Class, String, long)</a> - Method in interface io.wcm.caravan.rhyme.api.common.<a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html" title="interface in io.wcm.caravan.rhyme.api.common">RequestMetricsCollector</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">use <a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>startStopwatch(Class, Supplier)</code></a> instead</div>
+<div class="deprecation-comment">use <a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>RequestMetricsCollector.startStopwatch(Class, Supplier)</code></a> instead</div>
 </div>
 </dd>
 <dt><a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#onResponseRetrieved(java.lang.String,java.lang.String,java.lang.Integer,long)" class="member-name-link">onResponseRetrieved(String, String, Integer, long)</a> - Method in interface io.wcm.caravan.rhyme.api.common.<a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html" title="interface in io.wcm.caravan.rhyme.api.common">RequestMetricsCollector</a></dt>
@@ -507,7 +507,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/wcm/caravan/rhyme/api/common/RequestMetricsStopwatch.html" class="type-name-link" title="interface in io.wcm.caravan.rhyme.api.common">RequestMetricsStopwatch</a> - Interface in <a href="io/wcm/caravan/rhyme/api/common/package-summary.html">io.wcm.caravan.rhyme.api.common</a></dt>
 <dd>
 <div class="block">Represents an ongoing measurement of execution time that was started with
- <a href="io/wcm/caravan/rhyme/api/Rhyme.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>Rhyme.startStopwatch(Class, Supplier)</code></a> or <a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>startStopwatch(Class, Supplier)</code></a>,
+ <a href="io/wcm/caravan/rhyme/api/Rhyme.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>Rhyme.startStopwatch(Class, Supplier)</code></a> or <a href="io/wcm/caravan/rhyme/api/common/RequestMetricsCollector.html#startStopwatch(java.lang.Class,java.util.function.Supplier)"><code>RequestMetricsCollector.startStopwatch(Class, Supplier)</code></a>,
  and needs to be closed to finish the measurement.</div>
 </dd>
 <dt><a href="io/wcm/caravan/rhyme/api/server/ResourceConversions.html" class="type-name-link" title="class in io.wcm.caravan.rhyme.api.server">ResourceConversions</a> - Class in <a href="io/wcm/caravan/rhyme/api/server/package-summary.html">io.wcm.caravan.rhyme.api.server</a></dt>
